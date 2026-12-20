@@ -6,6 +6,48 @@
 
 ## Быстрый старт
 
+Запустите Docker Desktop в режиме Linux-контейнеров. Понадобятся интернет
+и свободный порт 8000. Из корня репозитория выполните
+
+```bash
+docker compose up --build
+```
+
+Сначала `train` обучит модель. После его успешного завершения `api` загрузит
+готовый Pipeline из общего тома, подключённого только для чтения. Дождитесь
+`Application startup complete`. Откройте [Swagger UI](http://127.0.0.1:8000/docs)
+или отправьте запрос из второго терминала в корне проекта.
+
+**Git Bash / Linux / macOS**
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" --data-binary @examples/request.json
+```
+
+**PowerShell**
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:8000/predict -Method Post -ContentType application/json -InFile examples/request.json
+```
+
+В [примере запроса](examples/request.json) указана Toyota Corolla 2016 года
+с пробегом 95 000 и автоматической коробкой передач. Допустимые значения
+`car_transmission` — `Automatic`, `Manual`, `CVT`. Передавайте марку и модель
+в написании из датасета. Для неизвестных категорий точность может снизиться.
+
+Пример ответа после обучения в Docker (цена в тех же единицах, что и `car_price`)
+
+```json
+{"predicted_price": 38350.64}
+```
+
+Для отрицательного пробега или пропущенного обязательного поля API вернёт HTTP 422.
+
+Для остановки выполните `docker compose down`. При следующем запуске
+обучение выполнится заново.
+
+## Локальная проверка данных без Docker
+
 Понадобятся [uv](https://docs.astral.sh/uv/getting-started/installation/) и доступ
 к интернету. Из корня репозитория выполните
 
@@ -25,7 +67,7 @@ uv run --locked python -m car_price.data
 ([метаданные версии 1](https://www.openml.org/api/v1/json/data/43474), CC0).
 Целевой столбец — `car_price`. Числовые признаки — `car_model_year` и
 `car_driven`. Категориальные — `car_brand`, `car_model` и `car_transmission`.
-Загрузчик возвращает исходные строки. Перед разделением выборки нужно исключить
+Загрузчик возвращает исходные строки. Перед разделением выборки мы исключаем
 полные дубликаты, чтобы одна запись не попала одновременно в обучение и тест.
 
 Объект доступен для анонимного чтения. Ключи, учётная запись и ручное
@@ -49,10 +91,12 @@ uv run --locked python -m car_price.data
 - `car_price/pipeline.py` — разбиение, сборка Pipeline, оценка и сохранение модели.
 - `notebooks/02_pipeline.ipynb` — обучение Pipeline и проверка его загрузки.
 - `car_price/train.py` и `docker/train.Dockerfile` — обучение в сервисе `train`.
+- `car_price/api.py` и `docker/api.Dockerfile` — сервис предсказаний на FastAPI.
+- `compose.yaml` — порядок запуска сервисов, порт и общий том.
 
 ## Обучение в Jupyter
 
-Откройте ноутбук с ядром из `.venv` или выполните из корня проекта
+После `uv sync --locked` откройте ноутбуки с ядром из `.venv` или выполните из корня проекта
 
 ```bash
 uv run --locked jupyter nbconvert --to notebook --execute --inplace notebooks/01_training.ipynb
