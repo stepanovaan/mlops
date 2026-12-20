@@ -167,3 +167,10 @@ uv run --locked --no-dev --group test pytest
 кодирование новой марки, число прогнозов и сохранение Pipeline. Для проверки
 `POST /predict` TestClient загружает временную модель из трёх деревьев.
 Запускать Docker, обращаться к OpenML или заранее обучать модель не нужно.
+
+## GitHub Actions
+
+При каждом push и открытии или обновлении Pull Request [workflow Tests](.github/workflows/tests.yml)
+устанавливает Python 3.12 и зависимости тестов из `uv.lock` в Ubuntu, затем
+запускает pytest. [История запусков](https://github.com/stepanovaan/mlops/actions/workflows/tests.yml)
+доступна на GitHub.
