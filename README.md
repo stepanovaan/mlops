@@ -46,6 +46,8 @@ uv run --locked python -m car_price.data
 - `pyproject.toml`, `uv.lock` и `.python-version` — зависимости и версия Python.
 - `.env.example` — пример настроек публичного хранилища.
 - `notebooks/01_training.ipynb` — анализ данных, обучение и сравнение с медианой.
+- `car_price/pipeline.py` — разбиение, сборка Pipeline, оценка и сохранение модели.
+- `notebooks/02_pipeline.ipynb` — обучение Pipeline и проверка его загрузки.
 
 ## Обучение в Jupyter
 
@@ -53,6 +55,7 @@ uv run --locked python -m car_price.data
 
 ```bash
 uv run --locked jupyter nbconvert --to notebook --execute --inplace notebooks/01_training.ipynb
+uv run --locked jupyter nbconvert --to notebook --execute --inplace notebooks/02_pipeline.ipynb
 ```
 
 После удаления полных повторов объявления с одинаковыми признаками попадают
@@ -60,3 +63,7 @@ uv run --locked jupyter nbconvert --to notebook --execute --inplace notebooks/01
 разбиении случайный лес снизил MAE с 32 324 до 18 098 по сравнению с
 медианой обучающей выборки. R² составил 0,233. В данных встречаются
 экстремальные цены, поэтому результаты могут сильно зависеть от разбиения.
+
+Второй ноутбук можно запускать отдельно. Он сохраняет кодировщик и модель
+в `models/model.pkl`, загружает их без переобучения и проверяет совпадение
+прогнозов на всей тестовой выборке. Файл создаётся локально и исключён из Git.
