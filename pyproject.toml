@@ -18,9 +18,19 @@ api = [
     "uvicorn>=0.32",
 ]
 dev = [
+    {include-group = "test"},
     "ipykernel>=6.29",
     "nbconvert>=7.16",
 ]
 experiments = [
     "mlflow>=3,<4",
 ]
+test = [
+    {include-group = "api"},
+    "httpx2>=2",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
