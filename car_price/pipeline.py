@@ -1,5 +1,3 @@
-"""Training and storage of the used car price pipeline."""
-
 import pickle
 from pathlib import Path
 
@@ -18,7 +16,6 @@ NUMBERS = ["car_model_year", "car_driven"]
 
 def split_cars(raw: pd.DataFrame):
     cars = raw.drop_duplicates()
-    # Match the column order used for group numbering in the first notebook.
     features = cars.drop(columns="car_price")
     prices = cars["car_price"]
     groups = features.groupby(list(features.columns), observed=True, dropna=False).ngroup()
@@ -55,6 +52,5 @@ def save_pipeline(pipeline: Pipeline, path: Path) -> None:
 
 
 def load_pipeline(path: Path) -> Pipeline:
-    """Load only a trusted file created by our training process."""
     with path.open("rb") as file:
         return pickle.load(file)

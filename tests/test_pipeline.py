@@ -7,7 +7,6 @@ def test_features_and_predictions_for_new_brand(cars, fitted):
     features = cars.drop(columns="car_price").iloc[:2].copy()
     features.loc[0, "car_brand"] = "Mazda"
     encoded = fitted.named_steps["features"].transform(features)
-    # Three known brands, five models, three gearboxes and two numeric columns.
     assert encoded.shape == (2, 13)
     np.testing.assert_array_equal(encoded[0, :3], [0, 0, 0])
     np.testing.assert_array_equal(encoded[0, -2:], [2016, 95000])

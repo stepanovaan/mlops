@@ -1,5 +1,3 @@
-"""Train once, report test metrics and save the fitted pipeline."""
-
 import os
 from pathlib import Path
 
