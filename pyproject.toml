@@ -12,6 +12,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+api = [
+    "fastapi>=0.115",
+    "pydantic>=2.9",
+    "uvicorn>=0.32",
+]
 dev = [
     "ipykernel>=6.29",
     "nbconvert>=7.16",
