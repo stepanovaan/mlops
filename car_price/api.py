@@ -1,5 +1,3 @@
-"""Serve predictions using a fitted pipeline from the shared volume."""
-
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path

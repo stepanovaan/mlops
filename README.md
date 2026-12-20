@@ -84,15 +84,28 @@ uv run --locked python -m car_price.data
 
 ## Структура проекта
 
-- `car_price/data.py` — загрузка исходных объявлений из S3.
 - `pyproject.toml`, `uv.lock` и `.python-version` — зависимости и версия Python.
 - `.env.example` — пример настроек публичного хранилища.
+
+### ДЗ1. Обучение и API
+
+- `car_price/data.py` — загрузка исходных объявлений из S3.
 - `notebooks/01_training.ipynb` — анализ данных, обучение и сравнение с медианой.
 - `car_price/pipeline.py` — разбиение, сборка Pipeline, оценка и сохранение модели.
 - `notebooks/02_pipeline.ipynb` — обучение Pipeline и проверка его загрузки.
 - `car_price/train.py` и `docker/train.Dockerfile` — обучение в сервисе `train`.
 - `car_price/api.py` и `docker/api.Dockerfile` — сервис предсказаний на FastAPI.
 - `compose.yaml` — порядок запуска сервисов, порт и общий том.
+- [examples/request.json](examples/request.json) — пример запроса к API.
+
+### ДЗ2. Эксперименты, тесты и анализ прогнозов
+
+- [notebooks/03_mlflow.ipynb](notebooks/03_mlflow.ipynb) — сравнение двух запусков MLflow.
+- [tests/](tests/) — тесты данных, модели, API и обработки прогнозов.
+- [.github/workflows/tests.yml](.github/workflows/tests.yml) — запуск pytest в GitHub Actions.
+- [app.py](app.py) — интерфейс Streamlit.
+- [car_price/predictions.py](car_price/predictions.py) — чтение CSV и расчёт долей по ценовым диапазонам.
+- [examples/baseline.csv](examples/baseline.csv) и [examples/new.csv](examples/new.csv) — прогнозы для сравнения.
 
 ## Обучение в Jupyter
 

@@ -1,5 +1,3 @@
-"""Streamlit dashboard for two CSV files with used car price predictions."""
-
 from pathlib import Path
 
 import altair as alt

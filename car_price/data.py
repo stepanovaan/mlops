@@ -1,5 +1,3 @@
-"""Read public car listings from S3 without local copies or credentials."""
-
 import os
 from contextlib import closing
 from io import BytesIO
@@ -13,7 +11,6 @@ from dotenv import load_dotenv
 
 
 def load_cars() -> pd.DataFrame:
-    """Return the raw listings, including duplicates."""
     load_dotenv(Path(__file__).resolve().parents[1] / ".env")
     client = boto3.client(
         "s3",

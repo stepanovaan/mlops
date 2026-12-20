@@ -1,5 +1,3 @@
-"""Read and compare price predictions independently of the web interface."""
-
 import numpy as np
 import pandas as pd
 
@@ -23,7 +21,6 @@ def read_prices(source) -> pd.Series:
 
 
 def distribution(samples: dict[str, pd.Series], bins: int) -> pd.DataFrame:
-    """Use shared intervals and normalize each sample by its own size."""
     edges = np.histogram_bin_edges(pd.concat(samples.values()), bins=bins)
     rows = []
     for label, prices in samples.items():
