@@ -21,3 +21,6 @@ dev = [
     "ipykernel>=6.29",
     "nbconvert>=7.16",
 ]
+experiments = [
+    "mlflow>=3,<4",
+]
