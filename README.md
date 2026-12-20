@@ -48,6 +48,7 @@ uv run --locked python -m car_price.data
 - `notebooks/01_training.ipynb` — анализ данных, обучение и сравнение с медианой.
 - `car_price/pipeline.py` — разбиение, сборка Pipeline, оценка и сохранение модели.
 - `notebooks/02_pipeline.ipynb` — обучение Pipeline и проверка его загрузки.
+- `car_price/train.py` и `docker/train.Dockerfile` — обучение в сервисе `train`.
 
 ## Обучение в Jupyter
 
@@ -67,3 +68,20 @@ uv run --locked jupyter nbconvert --to notebook --execute --inplace notebooks/02
 Второй ноутбук можно запускать отдельно. Он сохраняет кодировщик и модель
 в `models/model.pkl`, загружает их без переобучения и проверяет совпадение
 прогнозов на всей тестовой выборке. Файл создаётся локально и исключён из Git.
+
+## Обучение в Docker
+
+Для отдельного запуска обучения нужен Docker с Compose и Linux-контейнерами.
+Предварительно запускать ноутбуки или устанавливать Python на хосте не нужно.
+
+```bash
+docker compose up --build --exit-code-from train train
+```
+
+Сервис `train` читает S3, обучает Pipeline, выводит MAE, RMSE и R²,
+записывает `/models/model.pkl` в именованный том `models` и завершает работу
+с кодом 0. Этот том отделён от локального каталога `models/` ноутбука.
+
+При повторном обучении на другой платформе значения могут немного отличаться.
+На Windows в ноутбуке MAE составила 18 098, а в Linux-контейнере — 18 162
+при том же разбиении и `random_state=42`.
