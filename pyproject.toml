@@ -17,6 +17,10 @@ api = [
     "pydantic>=2.9",
     "uvicorn>=0.32",
 ]
+dashboard = [
+    "altair>=5",
+    "streamlit>=1.50",
+]
 dev = [
     {include-group = "test"},
     "ipykernel>=6.29",
